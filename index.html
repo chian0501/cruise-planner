@@ -130,9 +130,15 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>
 (function () {
-  const target = "98aedbbb22d2969efeeaf6628213b4ee84dac52fdb291adda91bf064cf6f3428";
+  const target = "c25bf95dd3a9a9356e5fb30cf8af84b55343dc28b2416fb18b2537951c5490e6";
   const legacy = ['illustrations.js', 'app.js'];
   let loaded = false;
+  // No usable Service Worker (e.g. in-app WebViews): there is no r5 worker to mix
+  // with, so open the verified release page directly instead of staying on r5.
+  function openRelease() {
+    if (loaded) return; loaded = true;
+    location.replace('offline-releases/' + target + '/index.html' + location.search + location.hash);
+  }
   function loadLegacy() {
     if (loaded) return; loaded = true;
     legacy.reduce((p, src) => p.then(() => new Promise((yes, no) => {
@@ -156,8 +162,11 @@
     }));
   }
   async function update() {
-    if (!('serviceWorker' in navigator) || !navigator.onLine) return loadLegacy();
-    const registration = await navigator.serviceWorker.register('sw.js', { scope: './', updateViaCache: 'none' });
+    if (!navigator.onLine) return loadLegacy();
+    if (!('serviceWorker' in navigator)) return openRelease();
+    let registration;
+    try { registration = await navigator.serviceWorker.register('sw.js', { scope: './', updateViaCache: 'none' }); }
+    catch (error) { return openRelease(); }
     if (registration.installing || registration.waiting) await settled(registration.installing || registration.waiting);
     if (await identify(registration.active) !== target) {
       await registration.update();
