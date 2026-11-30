@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFFCF6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1F1D1C" media="(prefers-color-scheme: dark)">
+<meta name="description" content="郵輪岸上行程手帳：每個港口的主線、雨天備案、All aboard 提醒、地圖與費用。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="郵輪旅程規劃">
+<meta property="og:description" content="郵輪岸上行程手帳：每個港口的主線、雨天備案、All aboard 提醒、地圖與費用。">
+<meta property="og:image" content="https://chian0501.github.io/cruise-planner/icons/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="郵輪手帳">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>郵輪旅程規劃</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" integrity="sha512-h9FcoyWjHcOcmEVkxOfTLnmZFWIH0iZhZT1H2TbOq55xssQGEJHEaIm+PgoUaZbRvQTNTluNOEfb1ZRy6D3BOw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="brand" id="brand" aria-hidden="true"></div>
+  <div class="trip-summary">
+    <h1 id="tripname">郵輪旅程</h1>
+    <p id="tripmeta" class="tripmeta"></p>
+    <label class="tripswitch">切換旅程 <select id="tripswitch" aria-label="切換旅程"></select></label>
+  </div>
+  <div class="totalbox">
+    <span class="totallabel">總花費</span>
+    <span id="totalvalue" class="totalvalue">＊＊＊＊</span>
+    <button id="eye" class="eye" type="button" aria-pressed="false" aria-label="顯示總花費"></button>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="頁面">
+  <button role="tab" data-page="plan" aria-selected="true">行程規劃</button>
+  <button role="tab" data-page="expenses" aria-selected="false">費用總覽</button>
+  <button role="tab" data-page="lists" aria-selected="false">購物・用品清單</button>
+</nav>
+
+<main>
+  <section id="planpage" class="page">
+    <div id="workspace">
+      <div class="mapcol">
+        <section id="mappanel" class="panel">
+          <div class="mapheading">
+            <h2>地圖</h2>
+            <div class="mapbuttons">
+              <button id="previewroute" type="button">路徑預覽</button>
+              <button id="fit" type="button" class="active">整天概覽</button>
+              <button id="voyage" type="button">全航程</button>
+            </div>
+          </div>
+          <div id="map" role="region" aria-label="行程地圖"></div>
+          <div id="mapstatus" class="map-status" aria-label="地圖標點與導航說明"></div>
+        </section>
+        <section id="routepanel" class="panel">
+          <details open>
+            <summary>交通明細 <span id="routecount"></span></summary>
+            <div id="routelist"></div>
+          </details>
+        </section>
+      </div>
+      <section id="calendarpanel" class="panel">
+        <div class="paneltoolbar">
+          <div class="caltitle">
+            <h2>行事曆</h2>
+            <span id="yearmonth" class="yearmonth"></span>
+          </div>
+          <div class="calendar-viewtoggle" role="group" aria-label="檢視">
+            <button type="button" data-view="week" aria-pressed="true">週</button>
+            <button type="button" data-view="day" aria-pressed="false">單日</button>
+          </div>
+          <div class="toolbarbuttons">
+            <button type="button" id="undo" class="toolbtn" aria-label="復原">↶ 復原</button>
+            <button type="button" id="addplace" class="toolbtn addbtn" aria-label="新增地點">＋<span class="addtext"> 新增地點</span></button>
+          </div>
+        </div>
+        <div id="calendar"></div>
+      </section>
+    </div>
+  </section>
+
+  <section id="expensespage" class="page" hidden></section>
+  <section id="listspage" class="page" hidden>
+    <div class="list-heading"><h2>旅途清單</h2><div class="list-tabs" role="group" aria-label="清單類型">
+      <button type="button" data-list="shopping" aria-pressed="true">🛍️ 購物</button>
+      <button type="button" data-list="packing" aria-pressed="false">🎒 攜帶用品</button>
+    </div></div>
+    <section id="shoppingpanel" aria-label="購物清單"></section>
+    <section id="packingpage" aria-label="攜帶用品" hidden></section>
+  </section>
+</main>
+
+<nav class="bottomnav" aria-label="主要功能">
+  <button type="button" data-page="plan" aria-current="page"><span aria-hidden="true">🗓️</span>行程</button>
+  <button type="button" data-page="lists"><span aria-hidden="true">🛍️</span>清單</button>
+  <button type="button" data-page="expenses"><span aria-hidden="true">💴</span>費用</button>
+  <button type="button" data-act="sos" class="bn-sos"><span aria-hidden="true">🆘</span>緊急</button>
+  <button type="button" data-act="more" aria-expanded="false" aria-controls="toolmenu"><span aria-hidden="true">☰</span>更多</button>
+</nav>
+<div class="toolfab">
+  <div id="toolmenu" class="toolmenu" role="menu" hidden>
+    <button role="menuitem" data-act="guide">❓ 怎麼用</button>
+    <button role="menuitem" data-act="delay">⏩ 順延行程</button>
+    <button role="menuitem" data-act="sos">🆘 緊急聯絡・小知識</button>
+    <button role="menuitem" data-act="phrase">🈁 會話小本（日文／英文）</button>
+    <button role="menuitem" data-act="ai">🤖 問 AI</button>
+    <button role="menuitem" data-act="packing">🎒 攜帶用品</button>
+    <button role="menuitem" data-act="spend">💴 記一筆花費</button>
+    <button role="menuitem" data-act="add">＋ 新增行程</button>
+    <button role="menuitem" data-act="undo">↶ 復原</button>
+    <button role="menuitem" data-act="export">匯出行程 JSON（不含購物）</button>
+    <button role="menuitem" data-act="import">匯入 JSON</button>
+    <button role="menuitem" data-act="ics">匯出行事曆 ICS</button>
+    <button role="menuitem" data-act="reset">還原原始資料</button>
+  </div>
+  <button id="toolbtn" class="toolbtn-main" type="button" aria-expanded="false" aria-controls="toolmenu" aria-label="工具選單">
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>
+  </button>
+</div>
+<input type="file" id="importfile" accept="application/json,.json" hidden>
+
+<dialog id="editor"></dialog>
+<div id="popover" class="popover" hidden></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="illustrations.js"></script>
+<script src="shopping-catalog.js"></script>
+<script src="shopping.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
