@@ -128,7 +128,52 @@
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<script src="illustrations.js"></script>
-<script src="app.js"></script>
+<script>
+(function () {
+  const target = "98aedbbb22d2969efeeaf6628213b4ee84dac52fdb291adda91bf064cf6f3428";
+  const legacy = ['illustrations.js', 'app.js'];
+  let loaded = false;
+  function loadLegacy() {
+    if (loaded) return; loaded = true;
+    legacy.reduce((p, src) => p.then(() => new Promise((yes, no) => {
+      const script = document.createElement('script'); script.src = src;
+      script.onload = yes; script.onerror = no; document.body.appendChild(script);
+    })), Promise.resolve()).catch(() => {});
+  }
+  function identify(worker) {
+    if (!worker) return Promise.resolve(null);
+    return new Promise(resolve => {
+      const channel = new MessageChannel();
+      const timer = setTimeout(() => { channel.port1.close(); resolve(null); }, 800);
+      channel.port1.onmessage = event => { clearTimeout(timer); channel.port1.close(); resolve(event.data); };
+      worker.postMessage('CRUISE_OFFLINE_RELEASE', [channel.port2]);
+    });
+  }
+  function settled(worker) {
+    if (!worker || ['activated', 'redundant'].includes(worker.state)) return Promise.resolve();
+    return new Promise(resolve => worker.addEventListener('statechange', () => {
+      if (['activated', 'redundant'].includes(worker.state)) resolve();
+    }));
+  }
+  async function update() {
+    if (!('serviceWorker' in navigator) || !navigator.onLine) return loadLegacy();
+    const registration = await navigator.serviceWorker.register('sw.js', { scope: './', updateViaCache: 'none' });
+    if (registration.installing || registration.waiting) await settled(registration.installing || registration.waiting);
+    if (await identify(registration.active) !== target) {
+      await registration.update();
+      if (registration.installing || registration.waiting) await settled(registration.installing || registration.waiting);
+    }
+    if (await identify(registration.active) === target) {
+      for (let i = 0; i < 30; i++) {
+        if (await identify(navigator.serviceWorker.controller) === target) { location.reload(); return; }
+        await new Promise(resolve => setTimeout(resolve, 100));
+      }
+    }
+    loadLegacy();
+  }
+  update().catch(loadLegacy);
+  setTimeout(loadLegacy, 20000); // weak networks retain a usable r5 screen
+})();
+</script>
 </body>
 </html>
