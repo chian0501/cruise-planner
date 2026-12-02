@@ -8,6 +8,7 @@
   // photos and the small localStorage records; use one image per card.
   let tripId = '', loadVersion = 0, dbPromise;
   const localPhotos = new Map();
+  const maxPhotoBytes = 350 * 1024, maxPhotoSide = 960;
   const keyFor = (kind, id) => kind + ':' + id;
   const storageKey = (trip, key) => JSON.stringify([trip, key]);
   function database() {
@@ -28,20 +29,99 @@
     localPhotos.delete(key);
     if (blob instanceof Blob && blob.type === 'image/jpeg') localPhotos.set(key, URL.createObjectURL(blob));
   }
-  async function load(trip) {
+  function resetCache(trip) {
     const version = ++loadVersion;
     for (const url of localPhotos.values()) URL.revokeObjectURL(url);
     localPhotos.clear(); tripId = trip;
+    return version;
+  }
+  async function readRows(trip) {
+    const db = await database();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction('images', 'readonly');
+      const request = tx.objectStore('images').index('trip').getAll(trip);
+      tx.oncomplete = () => resolve(request.result);
+      tx.onabort = () => reject(Error('讀不到這趟旅程的自訂照片。'));
+    });
+  }
+  async function load(trip) {
+    const version = resetCache(trip);
     try {
-      const db = await database();
-      const rows = await new Promise((resolve, reject) => {
-        const req = db.transaction('images','readonly').objectStore('images').index('trip').getAll(trip);
-        req.onsuccess = () => resolve(req.result);
-        req.onerror = () => reject(req.error);
-      });
+      const rows = await readRows(trip);
       if (version !== loadVersion) return;
       for (const row of rows) cachePhoto(row.card, row.blob);
     } catch (_) { /* Published reference images still work without local storage. */ }
+  }
+  async function replaceRows(trip, rows, writeStorage) {
+    const db = await database();
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction('images', 'readwrite');
+      const store = tx.objectStore('images');
+      let rollback, failure;
+      tx.oncomplete = resolve;
+      tx.onabort = () => {
+        try { rollback?.(); }
+        catch (error) { failure = error; }
+        reject(failure || Error('無法儲存照片，可能是瀏覽器空間不足。'));
+      };
+      const keys = store.index('trip').getAllKeys(trip);
+      keys.onsuccess = () => {
+        try {
+          for (const key of keys.result) store.delete(key);
+          for (const { card, blob } of rows) store.put({ key: storageKey(trip, card), trip, card, blob });
+          // The last request runs after all photo writes. Keep the transaction open
+          // until both synchronous localStorage writes can be rolled back on abort.
+          store.index('trip').count(trip).onsuccess = () => {
+            try { rollback = writeStorage(); }
+            catch (error) { failure = error; tx.abort(); }
+          };
+        } catch (error) { failure = error; tx.abort(); }
+      };
+    });
+    resetCache(trip);
+    for (const { card, blob } of rows) cachePhoto(card, blob);
+  }
+  function jpegSize(bytes) {
+    if (bytes[0] !== 0xff || bytes[1] !== 0xd8) return null;
+    let size, scanning = false, hasScan = false;
+    for (let offset = 2; offset < bytes.length;) {
+      if (bytes[offset++] !== 0xff) {
+        if (scanning) continue;
+        return null;
+      }
+      while (bytes[offset] === 0xff) offset++;
+      const marker = bytes[offset++];
+      if (scanning && (marker === 0 || (marker >= 0xd0 && marker <= 0xd7))) continue;
+      if (marker === 0xd9) return hasScan && offset === bytes.length ? size : null;
+      if (marker < 0xc0 || marker === 0xd8 || (marker >= 0xd0 && marker <= 0xd7) || offset + 2 > bytes.length) return null;
+      const length = bytes[offset] * 256 + bytes[offset + 1];
+      if (length < 2 || offset + length > bytes.length) return null;
+      if ([0xc0, 0xc1, 0xc2].includes(marker)) {
+        if (size || length < 8 || bytes[offset + 2] !== 8) return null;
+        size = { height: bytes[offset + 3] * 256 + bytes[offset + 4], width: bytes[offset + 5] * 256 + bytes[offset + 6] };
+      }
+      scanning = marker === 0xda;
+      if (scanning && !size) return null;
+      hasScan ||= scanning;
+      offset += length;
+    }
+    return null;
+  }
+  async function checkJPEG(blob) {
+    const invalid = () => Error('自訂照片必須是可讀取的 JPEG（最長邊 960 像素、單張 350 KiB 以內）。');
+    if (!(blob instanceof Blob) || blob.type !== 'image/jpeg' || !blob.size || blob.size > maxPhotoBytes) throw invalid();
+    const size = jpegSize(new Uint8Array(await blob.arrayBuffer()));
+    if (!size?.width || !size.height || Math.max(size.width, size.height) > maxPhotoSide) throw invalid();
+    const url = URL.createObjectURL(blob);
+    try {
+      const image = new Image();
+      await new Promise((resolve, reject) => {
+        image.onload = resolve;
+        image.onerror = () => reject(invalid());
+        image.src = url;
+      });
+      if (!image.naturalWidth || !image.naturalHeight || Math.max(image.naturalWidth, image.naturalHeight) > maxPhotoSide) throw invalid();
+    } finally { URL.revokeObjectURL(url); }
   }
   function getPhotos(id, localKey = '') {
     const localUrl = localPhotos.get(localKey);
@@ -59,7 +139,7 @@
         img.src = url;
       });
       if (!img.naturalWidth || !img.naturalHeight || img.naturalWidth * img.naturalHeight > 60000000) throw Error('照片尺寸太大，請先縮小。');
-      const ratio = Math.min(1,960 / Math.max(img.naturalWidth,img.naturalHeight));
+      const ratio = Math.min(1,maxPhotoSide / Math.max(img.naturalWidth,img.naturalHeight));
       const canvas = document.createElement('canvas');
       canvas.width = Math.max(1,Math.round(img.naturalWidth*ratio));
       canvas.height = Math.max(1,Math.round(img.naturalHeight*ratio));
@@ -69,9 +149,9 @@
       let blob;
       for (const quality of [.85,.72,.6,.45]) {
         blob = await new Promise(resolve => canvas.toBlob(resolve,'image/jpeg',quality));
-        if (blob && blob.size <= 350*1024) break;
+        if (blob && blob.size <= maxPhotoBytes) break;
       }
-      if (!blob || blob.type !== 'image/jpeg' || blob.size > 350*1024) throw Error('照片壓縮失敗，請選擇較小的圖片。');
+      if (!blob || blob.type !== 'image/jpeg' || blob.size > maxPhotoBytes) throw Error('照片壓縮失敗，請選擇較小的圖片。');
       return blob;
     } finally { URL.revokeObjectURL(url); }
   }
@@ -80,7 +160,7 @@
     return '<div class="full local-photo-field"><label>照片（選填）<input type="file" name="local-photo" accept="image/*"></label>' +
       (photo ? '<img class="local-photo-preview" src="' + escape(photoSrc(photo)) + '" alt="目前的照片">' : '') +
       (localPhotos.has(localKey) ? '<label class="check"><input type="checkbox" name="remove-local-photo"> 移除自訂照片（恢復原本配圖）</label>' : '') +
-      '<p>可從相簿選擇或拍照；照片會自動縮小，只存在此瀏覽器，不會上傳。行程 JSON 備份不含自訂照片。</p><p class="local-photo-error" role="alert" hidden></p></div>';
+      '<p>照片會自動縮小並存於此瀏覽器。換裝置時，請到「更多 → 完整備份／搬家」一起帶走。</p><p class="local-photo-error" role="alert" hidden></p></div>';
   }
   async function saveEditor(form, localKey) {
     const field = form.elements.namedItem('local-photo');
@@ -191,5 +271,5 @@
     event.stopPropagation();
     open(button);
   }, true);
-  window.CruisePhotos = { thumb, picture, keyFor, load, editorFields, saveEditor };
+  window.CruisePhotos = { thumb, picture, keyFor, load, editorFields, saveEditor, readRows, replaceRows, checkJPEG, maxPhotoBytes };
 })();
