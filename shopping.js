@@ -96,7 +96,7 @@
   function cardHTML(p) {
     const r = stateFor(p.id);
     return `<article class="shop-card status-${r.status}" data-shop-id="${esc(p.id)}">
-      <div class="shop-card-heading"><div><span class="shop-category">${esc(p.category)}</span><h3>${esc(p.zh)}</h3></div><span class="shop-status">${STATUS[r.status]}</span></div>
+      <div class="shop-card-heading"><div class="shop-card-label">${window.CruisePhotos.thumb(p.id, p.zh, '', '', true)}<div><span class="shop-category">${esc(p.category)}</span><h3>${esc(p.zh)}</h3></div></div><span class="shop-status">${STATUS[r.status]}</span></div>
       <p class="shop-ja" lang="ja">${esc(p.ja)}</p>
       <div class="shop-price">參考價：${esc(p.price.label)}<small>研究／截圖參考，非現場售價</small></div>
       <p class="shop-stock">${r.status === 'unavailable' ? '你標記為缺貨；僅此個人紀錄。' : r.status === 'bought' ? '你標記為已買；僅此個人紀錄。' : '順路找候選・庫存待核'}</p>
@@ -118,7 +118,7 @@
       (!query || [p.zh, p.ja, p.category, p.stores.join(' '), p.note, stateFor(p.id).note].join(' ').toLocaleLowerCase().includes(query)));
     const focused = document.activeElement?.id === 'shop-search';
     const scroll = window.scrollY;
-    container.innerHTML = `<div class="shop-notice"><b>順路找・庫存待核</b><p>實付不自動計入費用</p><p class="shop-local-note">僅本機儲存，行程備份不含購物</p><details class="shop-help"><summary>說明</summary><p>參考價與庫存請現場核對；首里城固定時段、退稅與回船優先。不自動上雲或跨裝置；照片尚未提供，來源連結需網路。</p><button type="button" class="text-button" data-shop-expenses>費用頁手動記帳</button></details></div>
+    container.innerHTML = `<div class="shop-notice"><b>順路找・庫存待核</b><p>實付不自動計入費用</p><p class="shop-local-note">僅本機儲存，行程備份不含購物</p><details class="shop-help"><summary>說明</summary><p>參考價與庫存請現場核對；首里城固定時段、退稅與回船優先。不自動上雲或跨裝置；來源連結需網路。</p><button type="button" class="text-button" data-shop-expenses>費用頁手動記帳</button></details></div>
       <div class="shop-save-status${s.error ? ' error' : ''}" role="status" aria-live="polite">${esc(s.error || (s.saved ? '已儲存到此瀏覽器' : ''))}${s.error ? `<button type="button" class="btn" id="shop-retry">${s.blocked ? '重新讀取' : '重試儲存'}</button>` : ''}</div>
       <div class="shop-toolbar"><label class="shop-search-label">找商品<input type="search" id="shop-search" placeholder="中文、日文、店家或備註" value="${esc(filters.query)}"></label>
       <label>原定店家／分組<select id="shop-group"><option value="all">全部分組</option>${groups.map(g => `<option value="${g.id}"${filters.group === g.id ? ' selected' : ''}>${esc(g.title)}</option>`).join('')}</select></label>
