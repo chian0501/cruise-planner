@@ -32,14 +32,18 @@
       currency: ['JPY', 'TWD', 'USD'].includes(r.currency) ? r.currency : 'JPY', note: str(r.note) };
   }
   function readSession(id) {
-    const session = { data: blank(), dirty: false, error: '', blocked: false, saved: false };
+    const session = { data: blank(), dirty: false, error: '', blocked: false, saved: false, incomplete: false };
     try {
       const text = localStorage.getItem(key(id));
       if (text) {
         const raw = JSON.parse(text);
         if (raw.version !== 1 || !raw.entries || typeof raw.entries !== 'object' || Array.isArray(raw.entries) || !Array.isArray(raw.custom)) throw new Error('格式待確認');
         session.data = { ...raw, version: 1, entries: Object.create(null), custom: raw.custom.map(product).filter(Boolean) };
-        for (const [id, r] of Object.entries(raw.entries)) if (validId(id) && r && typeof r === 'object') session.data.entries[id] = record(r);
+        for (const [id, r] of Object.entries(raw.entries)) {
+          if (validId(id) && r && typeof r === 'object' && !Array.isArray(r)) session.data.entries[id] = record(r);
+          else session.incomplete = true;
+        }
+        session.incomplete ||= session.data.custom.length !== raw.custom.length;
       }
     } catch (_) {
       session.blocked = true;
@@ -52,12 +56,22 @@
     if (!sessions.has(id)) sessions.set(id, readSession(id));
     filters.query = ''; filters.group = 'all'; filters.status = 'all';
   }
+  function backupSnapshot(id) {
+    const s = current();
+    if (id !== activeId || !s || s.blocked || s.incomplete) throw Error('讀不到完整的購物紀錄，未建立備份。');
+    return JSON.parse(JSON.stringify(s.data));
+  }
+  function restoreBackup(id, data) {
+    const entries = Object.assign(Object.create(null), data.entries);
+    sessions.set(id, { data: { ...data, entries }, dirty: false, error: '', blocked: false, saved: true, incomplete: false });
+    load(id);
+  }
   function persist() {
     const s = current();
     if (!s || s.blocked) return false;
     try {
       localStorage.setItem(key(activeId), JSON.stringify(s.data));
-      s.dirty = false; s.saved = true; s.error = '';
+      s.dirty = false; s.saved = true; s.error = ''; s.incomplete = false;
       return true;
     } catch (_) {
       s.dirty = true; s.saved = false;
@@ -118,7 +132,7 @@
       (!query || [p.zh, p.ja, p.category, p.stores.join(' '), p.note, stateFor(p.id).note].join(' ').toLocaleLowerCase().includes(query)));
     const focused = document.activeElement?.id === 'shop-search';
     const scroll = window.scrollY;
-    container.innerHTML = `<div class="shop-notice"><b>順路找・庫存待核</b><p>實付不自動計入費用</p><p class="shop-local-note">僅本機儲存，行程備份不含購物</p><details class="shop-help"><summary>說明</summary><p>參考價與庫存請現場核對；首里城固定時段、退稅與回船優先。不自動上雲或跨裝置；來源連結需網路。</p><button type="button" class="text-button" data-shop-expenses>費用頁手動記帳</button></details></div>
+    container.innerHTML = `<div class="shop-notice"><b>順路找・庫存待核</b><p>實付不自動計入費用</p><p class="shop-local-note">換裝置時，到「更多 → 完整備份／搬家」帶走購物紀錄。</p><details class="shop-help"><summary>說明</summary><p>參考價與庫存請現場核對；首里城固定時段、退稅與回船優先。購物只存在這台裝置；來源連結需網路。</p><button type="button" class="text-button" data-shop-expenses>費用頁手動記帳</button></details></div>
       <div class="shop-save-status${s.error ? ' error' : ''}" role="status" aria-live="polite">${esc(s.error || (s.saved ? '已儲存到此瀏覽器' : ''))}${s.error ? `<button type="button" class="btn" id="shop-retry">${s.blocked ? '重新讀取' : '重試儲存'}</button>` : ''}</div>
       <div class="shop-toolbar"><label class="shop-search-label">找商品<input type="search" id="shop-search" placeholder="中文、日文、店家或備註" value="${esc(filters.query)}"></label>
       <label>原定店家／分組<select id="shop-group"><option value="all">全部分組</option>${groups.map(g => `<option value="${g.id}"${filters.group === g.id ? ' selected' : ''}>${esc(g.title)}</option>`).join('')}</select></label>
@@ -204,6 +218,7 @@
     if ([...sessions.values()].some(s => s.dirty)) { e.preventDefault(); e.returnValue = ''; }
   });
   window.CruiseShop = { init: opts => { hooks = opts; }, load, render, groupsForStop, filterForStop,
+    backupSnapshot, restoreBackup, storageKey: key,
     // 只供同頁診斷／回歸讀取，回傳副本以免測試直接改動狀態。
     getState: () => JSON.parse(JSON.stringify(current()?.data || blank())), safeURL };
 })();
