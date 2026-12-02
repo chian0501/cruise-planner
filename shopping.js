@@ -96,14 +96,14 @@
   function cardHTML(p) {
     const r = stateFor(p.id);
     return `<article class="shop-card status-${r.status}" data-shop-id="${esc(p.id)}">
-      <div class="shop-card-heading"><div class="shop-card-label">${window.CruisePhotos.thumb(p.id, p.zh, '', '', true)}<div><span class="shop-category">${esc(p.category)}</span><h3>${esc(p.zh)}</h3></div></div><span class="shop-status">${STATUS[r.status]}</span></div>
+      <div class="shop-card-heading"><div class="shop-card-label">${window.CruisePhotos.thumb(p.id, p.zh, '', '', true, window.CruisePhotos.keyFor('shop', p.id))}<div><span class="shop-category">${esc(p.category)}</span><h3>${esc(p.zh)}</h3></div></div><span class="shop-status">${STATUS[r.status]}</span></div>
       <p class="shop-ja" lang="ja">${esc(p.ja)}</p>
       <div class="shop-price">參考價：${esc(p.price.label)}<small>研究／截圖參考，非現場售價</small></div>
       <p class="shop-stock">${r.status === 'unavailable' ? '你標記為缺貨；僅此個人紀錄。' : r.status === 'bought' ? '你標記為已買；僅此個人紀錄。' : '順路找候選・庫存待核'}</p>
       ${p.retired ? '<p class="shop-retired">目錄已調整，保留先前的商品與狀態。</p>' : ''}
       <div class="shop-controls"><label>購買狀態<select data-field="status" aria-label="${esc(p.zh)} 購買狀態">${Object.entries(STATUS).map(([k,v]) => `<option value="${k}"${r.status === k ? ' selected' : ''}>${v}</option>`).join('')}</select></label>
       <label class="shop-qty">數量<input data-field="qty" type="number" min="1" max="9999" step="1" value="${r.qty}" aria-label="${esc(p.zh)} 數量"></label></div>
-      <div class="shop-actions"><button type="button" class="btn" data-shop-edit="${esc(p.id)}">實付・備註</button><button type="button" class="btn" data-shop-big="${esc(p.id)}">給店員看</button></div>
+      <div class="shop-actions"><button type="button" class="btn" data-shop-edit="${esc(p.id)}">實付・備註・照片</button><button type="button" class="btn" data-shop-big="${esc(p.id)}">給店員看</button></div>
       ${r.paid != null ? `<p class="shop-paid">實付合計：${esc(r.currency)} ${r.paid.toLocaleString('zh-TW', { maximumFractionDigits: 2 })}（未計入費用）</p>` : ''}
       ${r.note ? `<p class="shop-user-note">你的備註：${esc(r.note)}</p>` : ''}
       <details class="shop-details"><summary>店家候選・包裝與來源</summary><p>尋找候選：${esc(p.stores.join('／') || '自行決定，庫存待核')}</p>${p.note ? `<p>${esc(p.note)}</p>` : ''}<p>${esc(p.evidence || '自行新增，資料未查證。')}</p>
@@ -155,10 +155,13 @@
   }
   function openEditor(p) {
     const isNew = !p, s = current(); if (s.blocked) return;
+    const id = p?.id || 'custom-' + (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
+    const localPhotoKey = window.CruisePhotos.keyFor('shop', id);
     const r = p ? stateFor(p.id) : record();
     const dlg = document.getElementById('editor');
-    dlg.innerHTML = `<form id="shop-form"><div class="dlghead"><h2>${isNew ? '自己加商品' : '實付・備註'}</h2><button type="button" class="iconbtn" data-close aria-label="關閉">✕</button></div><div class="dlgbody">
+    dlg.innerHTML = `<form id="shop-form"><div class="dlghead"><h2>${isNew ? '自己加商品' : '實付・備註・照片'}</h2><button type="button" class="iconbtn" data-close aria-label="關閉">✕</button></div><div class="dlgbody">
       ${isNew ? '<label class="full">中文名稱<input name="zh" required maxlength="240"></label><label class="full">日文／包裝名稱（不知道可空白）<input name="ja" maxlength="1000"></label><label class="full">店家候選<input name="store" maxlength="200" placeholder="原動線的店家，庫存待核"></label><label class="full">商品來源網址（選填、需網路）<input name="url" type="url" placeholder="https://…"></label>' : `<p class="full shop-editor-name">${esc(p.zh)}</p>`}
+      ${window.CruisePhotos.editorFields(p?.id, localPhotoKey)}
       <label>狀態<select name="status">${Object.entries(STATUS).map(([k,v]) => `<option value="${k}"${r.status === k ? ' selected' : ''}>${v}</option>`).join('')}</select></label>
       <label>數量<input name="qty" type="number" min="1" max="9999" step="1" required value="${r.qty}"></label>
       <label>實付合計（原幣，可留空）<input name="paid" type="number" min="0" step="0.01" inputmode="decimal" value="${r.paid ?? ''}"></label>
@@ -169,18 +172,21 @@
     dlg.showModal();
     dlg.querySelectorAll('[data-close]').forEach(b => b.onclick = () => dlg.close());
     const f = dlg.querySelector('form');
-    f.onsubmit = e => {
-      e.preventDefault(); if (!f.reportValidity()) return;
+    f.onsubmit = async e => {
+      e.preventDefault(); if (f.dataset.photoBusy || !f.reportValidity()) return;
       const fd = new FormData(f);
+      let next = p;
       if (isNew) {
         const url = String(fd.get('url') || '').trim();
         if (url && !safeURL(url)) { hooks.toast?.('來源只接受 http 或 https 網址'); return; }
         const name = String(fd.get('zh')).trim(); if (!name) return;
-        p = product({ id: 'custom-' + (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)), group: 'custom', zh: name,
+        next = product({ id, group: 'custom', zh: name,
           ja: String(fd.get('ja')).trim(), stores: [String(fd.get('store')).trim()].filter(Boolean),
           sources: url ? [{ label: '自填來源／包裝（需網路）', url }] : [], evidence: '使用者自行新增，名稱、來源與庫存尚未查證。' });
-        s.data.custom.push(p);
       }
+      if (!await window.CruisePhotos.saveEditor(f, localPhotoKey)) return;
+      p = next;
+      if (isNew) s.data.custom.push(p);
       setRecord(p, { status: fd.get('status'), qty: Number(fd.get('qty')), paid: fd.get('paid') === '' ? null : Number(fd.get('paid')), currency: fd.get('currency'), note: String(fd.get('note')).trim() });
       if (isNew) { filters.query = ''; filters.group = 'custom'; filters.status = 'all'; }
       dlg.close(); render();
@@ -189,7 +195,7 @@
   function showCard(p, trigger) {
     const r = stateFor(p.id), ov = document.createElement('dialog');
     ov.className = 'shop-big-card'; ov.setAttribute('aria-label', '給店員看的商品卡');
-    ov.innerHTML = `<button type="button" class="btn" data-close>關閉商品卡 ✕</button><div class="shop-big-content"><p lang="ja" class="shop-big-question">この商品はありますか？</p><h2 lang="ja">${esc(p.ja)}</h2><p>${esc(p.zh)}</p><p class="shop-big-qty">× ${r.qty}</p><p>參考價：${esc(p.price.label)}</p><p>${esc(p.note)}</p><p class="shop-big-hint">商品名・パッケージをご確認ください。<br>請核對品名與包裝，庫存待確認。</p>${p.sources.map(x => `<a class="spotlink" href="${esc(safeURL(x.url))}" target="_blank" rel="noopener noreferrer">來源／包裝（需網路） ↗</a>`).join('')}</div>`;
+    ov.innerHTML = `<button type="button" class="btn" data-close>關閉商品卡 ✕</button><div class="shop-big-content"><p lang="ja" class="shop-big-question">この商品はありますか？</p>${window.CruisePhotos.picture(p.id, p.zh, window.CruisePhotos.keyFor('shop', p.id))}<h2 lang="ja">${esc(p.ja)}</h2><p>${esc(p.zh)}</p><p class="shop-big-qty">× ${r.qty}</p><p>參考價：${esc(p.price.label)}</p><p>${esc(p.note)}</p><p class="shop-big-hint">商品名・パッケージをご確認ください。<br>請核對品名與包裝，庫存待確認。</p>${p.sources.map(x => `<a class="spotlink" href="${esc(safeURL(x.url))}" target="_blank" rel="noopener noreferrer">來源／包裝（需網路） ↗</a>`).join('')}</div>`;
     document.body.appendChild(ov); ov.showModal();
     ov.querySelector('[data-close]').onclick = () => ov.close();
     ov.onclose = () => { ov.remove(); trigger?.focus({ preventScroll: true }); };
