@@ -1331,7 +1331,8 @@
     return (t || trip.days[ui.dayIdx]).date;
   }
   // 每筆用記帳當下存的匯率；舊資料沒有 rate 欄就用目前匯率。
-  const spendRate = s => (typeof s.rate === 'number' && s.rate > 0) ? s.rate : cur(s.currency).rate;
+  const spendRate = s => s.currency === trip.settleCurrency ? 1 : (typeof s.rate === 'number' && s.rate > 0) ? s.rate : cur(s.currency).rate;
+  const rateText = r => String(Math.round(r * 10000) / 10000);
   const spendSettle = s => Number(s.amount) * spendRate(s);
   function spendBudgetHTML(list) {
     const sc = trip.settleCurrency; const caps = trip.budgets || {};
@@ -1371,7 +1372,7 @@
       ${spendBudgetHTML(list)}
       <div class="sumrow big"><span>實際已花（${list.length} 筆）</span><span>${money(Math.round(conv), sc)}</span></div>
       <div class="ratenote">${Object.entries(byCur).map(([k, v]) => money(v, k)).join('＋') || '還沒有紀錄'}${Object.keys(byCur).some(k => k !== sc) ? `；外幣依各筆記帳當下的匯率換算${legacy ? '（舊紀錄沒存匯率，用目前匯率）' : ''}` : ''}</div>
-      ${Object.keys(byDate).map(dt => `<div class="spendday"><div class="spenddate">${dateLabel(dt).md}（${dateLabel(dt).wd}）${esc(dayOf(dt) ? dayOf(dt).port : '')}</div>${byDate[dt].map(s => `<div class="spendrow r-${s.category}"><button type="button" class="spendmain" data-sp="${s.id}"><span>${esc(s.note || EXP_CAT[s.category].label)}</span><small>${EXP_CAT[s.category].label}${s.time ? '・' + s.time : ''}${s.payer && PAYERS[s.payer] ? '・' + PAYERS[s.payer] + '付' : ''}${s.currency !== sc && s.rate > 0 ? '・匯率 ' + s.rate : ''}</small></button><span class="num">${money(s.amount, s.currency)}</span><button type="button" class="iconbtn" data-spdel="${s.id}" aria-label="刪除這筆">✕</button></div>`).join('')}</div>`).join('')}
+      ${Object.keys(byDate).map(dt => `<div class="spendday"><div class="spenddate">${dateLabel(dt).md}（${dateLabel(dt).wd}）${esc(dayOf(dt) ? dayOf(dt).port : '')}</div>${byDate[dt].map(s => `<div class="spendrow r-${s.category}"><button type="button" class="spendmain" data-sp="${s.id}"><span>${esc(s.note || EXP_CAT[s.category].label)}</span><small>${EXP_CAT[s.category].label}${s.time ? '・' + s.time : ''}${s.payer && PAYERS[s.payer] ? '・' + PAYERS[s.payer] + '付' : ''}${s.currency !== sc && s.rate > 0 ? '・匯率 ' + rateText(s.rate) : ''}</small></button><span class="num">${money(s.amount, s.currency)}</span><button type="button" class="iconbtn" data-spdel="${s.id}" aria-label="刪除這筆">✕</button></div>`).join('')}</div>`).join('')}
     </section>`;
   }
   function bindSpend() {
@@ -1436,9 +1437,10 @@
       e.preventDefault(); const fd = new FormData(e.target); dlg.close();
       const rate = Number(fd.get('rate')); const payer = fd.get('payer');
       commit(t => {
-        const x = t.spend.find(y => y.id === id);
+        const x = t.spend.find(y => y.id === id); const prev = { currency: x.currency, rate: x.rate };
         Object.assign(x, { amount: Number(fd.get('amount')), currency: fd.get('currency'), category: fd.get('category'), date: fd.get('date'), note: fd.get('note').trim() });
-        if (rate > 0) x.rate = rate; else delete x.rate;
+        // 幣別改了、匯率欄沒動：舊匯率不適用，改回沿用目前匯率
+        if (rate > 0 && !(prev.currency !== x.currency && prev.rate === rate)) x.rate = rate; else delete x.rate;
         if (PAYERS[payer]) x.payer = payer; else delete x.payer;
       }, '已更新');
     };
