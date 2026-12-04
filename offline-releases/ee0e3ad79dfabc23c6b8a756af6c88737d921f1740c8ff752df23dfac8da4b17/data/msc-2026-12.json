@@ -1,0 +1,1628 @@
+{
+  "version": 1,
+  "id": "msc-2026-12",
+  "name": "MSC 地中海榮耀號・沖繩三島",
+  "destination": "基隆 → 宮古島 → 那霸 → 石垣島 → 基隆",
+  "ship": "MSC Bellissima 地中海榮耀號",
+  "travelers": {
+    "adults": 4,
+    "children": 0,
+    "rooms": 2
+  },
+  "settleCurrency": "TWD",
+  "currencies": {
+    "TWD": {
+      "symbol": "NT$",
+      "rate": 1
+    },
+    "JPY": {
+      "symbol": "¥",
+      "rate": 0.21,
+      "rateNote": "假設匯率，出發前以刷卡行實際匯率覆蓋"
+    },
+    "USD": {
+      "symbol": "US$",
+      "rate": 32,
+      "rateNote": "假設匯率；船上消費多以美元計，以船方帳單為準"
+    }
+  },
+  "days": [
+    {
+      "date": "2026-12-08",
+      "tz": "Asia/Taipei",
+      "port": "基隆",
+      "portType": "embark",
+      "lat": 25.1318,
+      "lng": 121.7406,
+      "depart": "18:00",
+      "note": "登船日；登船相關時間以船票為準"
+    },
+    {
+      "date": "2026-12-09",
+      "tz": "Asia/Tokyo",
+      "port": "宮古島",
+      "portType": "port",
+      "lat": 24.809,
+      "lng": 125.278,
+      "arrive": "08:00",
+      "depart": "18:00",
+      "allAboard": "17:00",
+      "safeReturn": "16:45",
+      "note": "港時已由 MSC App 確認；All aboard 17:00 為推估；日落約 17:40（估算）；泊位（下崎或漲水）與接駁以 The Daily 為準；入境批次與截止待確認",
+      "planB": {
+        "title": "通關晚或天氣差：優先採買、刪海景",
+        "trigger": "入境批次晚，或當天早上風雨大",
+        "steps": [
+          {
+            "time": "10:00",
+            "text": "刪圖里巴海景，直接去島之站宮古（島の駅みやこ，室內），買宮古麵與特產"
+          },
+          {
+            "time": "11:55",
+            "text": "久貝藥妝店（MORI／ドラッグストアモリ 久貝店）採買，官網標示免稅"
+          },
+          {
+            "time": "13:00",
+            "text": "永旺宮古南／MaxValu 超市（イオンタウン宮古南）採買、結帳登錄退稅"
+          },
+          {
+            "time": "14:30",
+            "text": "叫車回船，目標 15:00 前上船；不再塞偏遠景點"
+          }
+        ]
+      },
+      "routeIds": [
+        "m-1209-b",
+        "m-1209-c",
+        "m-1209-d",
+        "m-1209-e",
+        "m-1209-f",
+        "m-1209-k",
+        "m-1209-g"
+      ],
+      "fixedTransportCostId": "f-taxi-miyako",
+      "portLocationId": "miyako-port"
+    },
+    {
+      "date": "2026-12-10",
+      "tz": "Asia/Tokyo",
+      "port": "那霸",
+      "portType": "port",
+      "lat": 26.2415,
+      "lng": 127.6775,
+      "arrive": "07:00",
+      "depart": "19:00",
+      "allAboard": "18:00",
+      "safeReturn": "17:40",
+      "note": "港時已由 MSC App 確認；All aboard 18:00 為推估；日落 17:38；已查證：Bellissima 在那霸用新港ふ頭第2クルーズバース（離市區較遠，早上排車要預留）；船方最終公告為準",
+      "planB": {
+        "title": "延誤、下雨或沒票：首里城優先，商場先刪",
+        "trigger": "下船或排車延誤，或正殿內部沒票、下雨",
+        "steps": [
+          {
+            "time": "09:30",
+            "text": "首里城必保留；沒正殿票就走外觀、復興展示室與展望台"
+          },
+          {
+            "time": "12:15",
+            "text": "延誤就刪 PARCO 商場（先刪吉伊卡哇與 POP MART、甜點），首里城附近簡單吃"
+          },
+          {
+            "time": "13:15",
+            "text": "時間夠、下雨時，PARCO CITY 室內午餐與選逛"
+          },
+          {
+            "time": "15:30",
+            "text": "結帳登錄後叫車回港，目標 17:00 前上船"
+          }
+        ]
+      },
+      "routeIds": [
+        "m-1210-b",
+        "m-1210-c",
+        "m-1210-k",
+        "m-1210-l",
+        "m-1210-d",
+        "m-1210-m",
+        "m-1210-n",
+        "m-1210-e",
+        "m-1210-o",
+        "m-1210-g"
+      ],
+      "portLocationId": "naha-port"
+    },
+    {
+      "date": "2026-12-11",
+      "tz": "Asia/Tokyo",
+      "port": "石垣島",
+      "portType": "port",
+      "lat": 24.324,
+      "lng": 124.147,
+      "arrive": "09:00",
+      "depart": "19:00",
+      "allAboard": "18:00",
+      "safeReturn": "17:30",
+      "note": "港時已由 MSC App 確認；All aboard 18:00 為推估；日落 17:56；石垣用新港地區郵輪岸壁；這是最後日本港，依船方指定時段完成海關退稅確認（待船方確認）",
+      "planB": {
+        "title": "想吃船上牛排午餐，或天氣差",
+        "trigger": "登船後確認牛排館有可預約的午餐時段與會員兌換；或前一晚看天氣",
+        "steps": [
+          {
+            "time": "11:30",
+            "text": "鐘乳洞後不逛市區，直接叫車回港（取代岸上午餐與選逛，兩餐不同時排）"
+          },
+          {
+            "time": "12:15",
+            "text": "回船先處理海關退稅確認（實際可預約時段與退稅優先）"
+          },
+          {
+            "time": "12:45",
+            "text": "船上牛排午餐（上次只開午餐、晚上不能約；沒訂到就改走主線的岸上午餐）"
+          },
+          {
+            "time": "14:00",
+            "text": "下午船上休息、設施"
+          }
+        ]
+      },
+      "routeIds": [
+        "m-1211-c",
+        "m-1211-d",
+        "m-1211-e",
+        "m-1211-f",
+        "m-1211-q",
+        "m-1211-g"
+      ],
+      "fixedTransportCostId": "f-taxi-ishigaki",
+      "portLocationId": "ishigaki-port"
+    },
+    {
+      "date": "2026-12-12",
+      "tz": "Asia/Taipei",
+      "port": "基隆",
+      "portType": "disembark",
+      "lat": 25.1318,
+      "lng": 121.7406,
+      "arrive": "07:00",
+      "note": "分批下船依船方通知；Late checkout 不等於晚下船"
+    }
+  ],
+  "items": [
+    {
+      "id": "m-1208-c",
+      "date": "2026-12-08",
+      "start": "15:30",
+      "duration": 40,
+      "category": "stay",
+      "title": "進房・榮耀大道・水晶旋梯",
+      "address": "艙房／榮耀大道",
+      "onboard": true,
+      "cost": null,
+      "note": "設定 MSC for Me App、看 The Daily",
+      "locked": false
+    },
+    {
+      "id": "m-1208-d",
+      "date": "2026-12-08",
+      "start": "18:00",
+      "duration": 30,
+      "category": "sight",
+      "title": "甲板看基隆離港",
+      "address": "露天甲板",
+      "onboard": true,
+      "cost": null,
+      "note": "",
+      "locked": true
+    },
+    {
+      "id": "m-1208-e",
+      "date": "2026-12-08",
+      "start": "18:45",
+      "duration": 60,
+      "category": "food",
+      "title": "市集自助餐廳晚餐",
+      "address": "Marketplace Buffet",
+      "onboard": true,
+      "cost": {
+        "amount": 0,
+        "currency": "TWD",
+        "per": "group",
+        "status": "confirmed"
+      },
+      "note": "船票含餐",
+      "locked": false
+    },
+    {
+      "id": "m-1208-f",
+      "date": "2026-12-08",
+      "start": "20:00",
+      "duration": 60,
+      "category": "sight",
+      "title": "劇院表演",
+      "address": "劇院",
+      "onboard": true,
+      "cost": {
+        "amount": 0,
+        "currency": "TWD",
+        "per": "group",
+        "status": "confirmed"
+      },
+      "note": "依預約與 The Daily 時段；會員提早入場待核",
+      "locked": false
+    },
+    {
+      "id": "m-1208-g",
+      "date": "2026-12-08",
+      "start": "21:30",
+      "duration": 30,
+      "category": "stay",
+      "title": "確認宮古島入境截止與批次",
+      "address": "艙房",
+      "onboard": true,
+      "cost": null,
+      "note": "問服務台並看 The Daily，分批就依最早的指定時間；過往航次曾要求 11:00 前，不是本航次公告，不能當保證，也不要睡到 10:30 才出發",
+      "locked": false
+    },
+    {
+      "id": "m-1208-h",
+      "date": "2026-12-08",
+      "start": "16:10",
+      "duration": 30,
+      "category": "food",
+      "title": "特色餐預約處：福利、SPA、F1、表演",
+      "address": "特色餐預約處／服務台",
+      "cost": null,
+      "note": "帶房卡去核對會員特色餐福利與適用餐廳、可預約的時段，並預約 SPA、F1 模擬器與劇院表演；未代訂，現場為準",
+      "locked": false,
+      "onboard": true
+    },
+    {
+      "id": "m-1209-a",
+      "date": "2026-12-09",
+      "start": "07:00",
+      "duration": 60,
+      "category": "food",
+      "title": "船上早餐",
+      "address": "市集自助餐廳",
+      "onboard": true,
+      "cost": {
+        "amount": 0,
+        "currency": "TWD",
+        "per": "group",
+        "status": "confirmed"
+      },
+      "note": "",
+      "locked": false
+    },
+    {
+      "id": "m-1209-b",
+      "date": "2026-12-09",
+      "start": "09:00",
+      "duration": 30,
+      "category": "transport",
+      "title": "下船・入境（依指定批次）",
+      "address": "平良港郵輪碼頭",
+      "lat": 24.809,
+      "lng": 125.278,
+      "cost": null,
+      "note": "08:00 靠岸；09:00–09:30 依船方指定批次辦入境，截止與批次待 D1 確認。共乘計程車、不包車，出發前先電話或 App 預約。【待查】泊位（下崎或漲水）以 The Daily 為準。",
+      "locked": true,
+      "mapQuery": "平良港 国際クルーズターミナル 宮古島市 沖縄県 日本",
+      "links": [],
+      "locationId": "miyako-port",
+      "mapStatus": "reference",
+      "mapNote": "港區參考點；實際泊位、航廈及上車點依船方公告，出發前重設導航。",
+      "navigationName": "平良港 国際クルーズターミナル"
+    },
+    {
+      "id": "m-1209-c",
+      "date": "2026-12-09",
+      "start": "10:00",
+      "duration": 50,
+      "category": "sight",
+      "title": "圖里巴海濱公園（Twuriba）・伊良部大橋景觀",
+      "address": "沖縄県宮古島市平良字久貝550-6",
+      "cost": null,
+      "note": "【官方】由平良港約 5 分車程，實際郵輪岸壁與候車另計。10:30 左右看伊良部大橋全景，不跨橋（跨橋、Painagama、海之驛僅備案）。",
+      "locked": false,
+      "mapQuery": "トゥリバーサンセットビーチ 宮古島市平良久貝550-6 沖縄県 日本",
+      "links": [
+        {
+          "label": "沖繩官方觀光資訊",
+          "url": "https://www.okinawastory.jp/spot/1099"
+        }
+      ],
+      "guide": "留在宮古本島看伊良部大橋，不跨橋；天氣差可省略。",
+      "lat": 24.79855156,
+      "lng": 125.25709534,
+      "locationId": "twuriba",
+      "mapStatus": "verified",
+      "mapNote": "依沖繩官方觀光景點標點；下車處與步行入口以現場為準。",
+      "mapSource": "https://www.okinawastory.jp/spot/1099",
+      "navigationName": "トゥリバーサンセットビーチ"
+    },
+    {
+      "id": "m-1209-d",
+      "date": "2026-12-09",
+      "start": "11:00",
+      "duration": 55,
+      "category": "food",
+      "title": "島之站宮古：宮古麵・特產",
+      "address": "沖縄県宮古島市平良字久貝870-1",
+      "cost": {
+        "amount": 1200,
+        "currency": "JPY",
+        "per": "person",
+        "status": "estimate"
+      },
+      "note": "午餐吃宮古麵，順便買特產。已核對本店官網地圖。",
+      "locked": false,
+      "mapQuery": "島の駅みやこ 本店 宮古島市平良久貝870-1 沖縄県 日本",
+      "links": [
+        {
+          "label": "官網・營業時間",
+          "url": "https://shimanoeki-miyako.com/access/"
+        }
+      ],
+      "guide": "直賣所 07:30–18:00、長治屋宮古麵（ちょうじ屋）07:30–15:00。",
+      "locationId": "shimanoeki-miyako",
+      "mapStatus": "verified",
+      "mapNote": "官網內嵌地圖的本店景點標記；不是宮古機場分店。",
+      "mapSource": "https://shimanoeki-miyako.com/access/",
+      "navigationName": "島の駅みやこ 本店",
+      "lat": 24.7958761,
+      "lng": 125.2742848
+    },
+    {
+      "id": "m-1209-e",
+      "date": "2026-12-09",
+      "start": "12:00",
+      "duration": 50,
+      "category": "shop",
+      "title": "久貝藥妝店（MORI）採買",
+      "address": "沖縄県宮古島市平良久貝901-1",
+      "cost": {
+        "amount": null,
+        "currency": "JPY",
+        "per": "group",
+        "status": "pending"
+      },
+      "note": "【官方】9–24 時、標示免稅。與島之站為不同店點；交通時間為規劃估算。",
+      "locked": false,
+      "mapQuery": "ドラッグストアモリ 久貝店 宮古島市平良久貝901-1 沖縄県 日本",
+      "links": [
+        {
+          "label": "官網・店鋪資訊",
+          "url": "https://www.doramori.co.jp/store/4760.html/"
+        }
+      ],
+      "guide": "09:00–24:00，官網標示免稅。藥妝、保養、日用品。",
+      "locationId": "mori-kugai",
+      "mapStatus": "verified",
+      "mapNote": "依官網店名與完整地址核對 Google 地圖店家標記；電話亦相符。",
+      "mapSource": "https://www.doramori.co.jp/store/4760.html/",
+      "navigationName": "ドラッグストアモリ 久貝店",
+      "lat": 24.7949515,
+      "lng": 125.2760492
+    },
+    {
+      "id": "m-1209-f",
+      "date": "2026-12-09",
+      "start": "13:00",
+      "duration": 75,
+      "category": "shop",
+      "title": "永旺宮古南購物中心・超市（AEON／MaxValu）",
+      "address": "沖縄県宮古島市平良字松原631",
+      "cost": {
+        "amount": null,
+        "currency": "JPY",
+        "per": "group",
+        "status": "pending"
+      },
+      "note": "【官方】超市24小時、列有藥品；當店免稅與藥品櫃檯時段【待確認】。",
+      "locked": false,
+      "mapQuery": "マックスバリュ宮古南店 宮古島市平良松原631 沖縄県 日本",
+      "links": [
+        {
+          "label": "永旺官方店鋪資訊",
+          "url": "https://aeon-ryukyu.jp/store/maxvalu/miyakominami"
+        },
+        {
+          "label": "Google 地圖（永旺店鋪）",
+          "url": "https://maps.app.goo.gl/4kQebTTgDxCyWZwN6"
+        }
+      ],
+      "guide": "超市24小時營業；衣料館10:00–21:00。當店退稅及藥品櫃檯時間待確認。",
+      "locationId": "aeon-miyakominami",
+      "mapStatus": "verified",
+      "mapNote": "依永旺官網所連 Google 地圖的 MaxValu 宮古南店標記；同商場活動共用此點。",
+      "mapSource": "https://aeon-ryukyu.jp/store/maxvalu/miyakominami",
+      "navigationName": "イオンタウン宮古南／マックスバリュ宮古南店",
+      "lat": 24.78776,
+      "lng": 125.2801808
+    },
+    {
+      "id": "m-1209-k",
+      "date": "2026-12-09",
+      "start": "14:15",
+      "duration": 15,
+      "category": "shop",
+      "title": "結帳・購買退稅登錄・叫車",
+      "address": "永旺宮古南／店內",
+      "cost": null,
+      "note": "免稅品分開結帳（當場吃用的不要放進同張收據）；保留護照與收據。",
+      "locked": false,
+      "mapQuery": "マックスバリュ宮古南店 宮古島市平良松原631 沖縄県 日本",
+      "links": [
+        {
+          "label": "日本免稅新制 FAQ",
+          "url": "https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00023.html"
+        }
+      ],
+      "locationId": "aeon-miyakominami",
+      "mapStatus": "verified",
+      "mapNote": "依永旺官網所連 Google 地圖的 MaxValu 宮古南店標記；同商場活動共用此點。",
+      "mapSource": "https://aeon-ryukyu.jp/store/maxvalu/miyakominami",
+      "navigationName": "イオンタウン宮古南／マックスバリュ宮古南店",
+      "lat": 24.78776,
+      "lng": 125.2801808
+    },
+    {
+      "id": "m-1209-g",
+      "date": "2026-12-09",
+      "start": "14:45",
+      "duration": 15,
+      "category": "transport",
+      "title": "回港・安檢上船（目標 14:30–15:00 回船）",
+      "address": "平良港郵輪碼頭",
+      "cost": null,
+      "note": "回船目標不是船方 All aboard；All aboard 17:00（推估）。",
+      "locked": true,
+      "lat": 24.809,
+      "lng": 125.278,
+      "mapQuery": "平良港 国際クルーズターミナル 宮古島市 沖縄県 日本",
+      "links": [],
+      "locationId": "miyako-port",
+      "mapStatus": "reference",
+      "mapNote": "港區參考點；實際泊位、航廈及上車點依船方公告，出發前重設導航。",
+      "navigationName": "平良港 国際クルーズターミナル"
+    },
+    {
+      "id": "m-1209-r",
+      "date": "2026-12-09",
+      "start": "15:15",
+      "duration": 90,
+      "category": "stay",
+      "title": "船上休息：泳池、下午茶、溫熱療癒區（Thermal Area）",
+      "address": "SPA／泳池",
+      "cost": {
+        "amount": 0,
+        "currency": "USD",
+        "per": "group",
+        "status": "pending"
+      },
+      "note": "會員權益：Thermal 1 小時、18+、需預約、不可轉讓；時段依預約與日報，設施開放不保證",
+      "locked": false,
+      "onboard": true
+    },
+    {
+      "id": "m-1209-h",
+      "date": "2026-12-09",
+      "start": "18:00",
+      "duration": 30,
+      "category": "sight",
+      "title": "甲板看宮古島離港",
+      "address": "露天甲板",
+      "onboard": true,
+      "cost": null,
+      "note": "",
+      "locked": false
+    },
+    {
+      "id": "m-1209-i",
+      "date": "2026-12-09",
+      "start": "19:00",
+      "duration": 90,
+      "category": "food",
+      "title": "特色餐（候選晚餐，未訂）",
+      "address": "特色餐廳",
+      "onboard": true,
+      "cost": {
+        "amount": 0,
+        "currency": "USD",
+        "per": "group",
+        "status": "pending"
+      },
+      "note": "候選：船上確認有適用的特色餐廳與晚餐時段才訂；兌換名額與餐廳不保證。牛排館上次只開放午餐，晚上不一定能約",
+      "locked": false
+    },
+    {
+      "id": "m-1209-j",
+      "date": "2026-12-09",
+      "start": "21:00",
+      "duration": 60,
+      "category": "sight",
+      "title": "劇院表演",
+      "address": "劇院",
+      "onboard": true,
+      "cost": null,
+      "note": "",
+      "locked": false
+    },
+    {
+      "id": "m-1210-a",
+      "date": "2026-12-10",
+      "start": "06:45",
+      "duration": 60,
+      "category": "food",
+      "title": "清晨入港・早餐",
+      "address": "市集自助餐廳",
+      "onboard": true,
+      "cost": {
+        "amount": 0,
+        "currency": "TWD",
+        "per": "group",
+        "status": "confirmed"
+      },
+      "note": "拍清晨入港",
+      "locked": false
+    },
+    {
+      "id": "m-1210-b",
+      "date": "2026-12-10",
+      "start": "08:30",
+      "duration": 30,
+      "category": "transport",
+      "title": "那霸下船・入境・排計程車",
+      "address": "那霸港新港ふ頭 第2クルーズバース（12 號岸壁）",
+      "lat": 26.2415,
+      "lng": 127.6775,
+      "cost": null,
+      "note": "【已查證】MSC Bellissima 2023 年起用新港ふ頭第2クルーズバース；候船處離船約 1 km，大型船靠港曾出現計程車長排。07:00 靠岸，08:30 下船。共乘計程車、不包車；船方最終泊位公告為準。",
+      "locked": true,
+      "mapQuery": "那覇港 新港ふ頭 那覇市 沖縄県 日本",
+      "links": [],
+      "locationId": "naha-port",
+      "mapStatus": "reference",
+      "mapNote": "那霸新港港區參考點；非本航次已確認泊位或計程車上車點，依船方公告重設導航。",
+      "navigationName": "那覇港 新港ふ頭"
+    },
+    {
+      "id": "m-1210-c",
+      "date": "2026-12-10",
+      "start": "09:30",
+      "duration": 120,
+      "category": "sight",
+      "title": "首里城公園：守禮門・城門・外觀",
+      "address": "沖繩縣那霸市首里金城町 1-2（計程車先到首里杜館下車）",
+      "lat": 26.2180634,
+      "lng": 127.7160656,
+      "cost": {
+        "amount": 1000,
+        "currency": "JPY",
+        "per": "person",
+        "status": "confirmed"
+      },
+      "note": "09:00 計程車到首里杜館，09:30 起深度參觀。12–3 月有料區 8:30–18:00，最後入場 17:30。首里城是這天必保留的重點，延誤先刪商場。成人 ¥1,000。現場照園方規定，禁止拍攝處不拍。",
+      "locked": false,
+      "mapQuery": "首里杜館 首里城公園 那覇市 沖縄県 日本",
+      "links": [
+        {
+          "label": "首里城官網",
+          "url": "https://oki-park.jp/shurijo/"
+        },
+        {
+          "label": "繁體中文購票說明",
+          "url": "https://oki-park.jp/shurijo/ticket_guide/11416"
+        },
+        {
+          "label": "正殿官方預約",
+          "url": "https://webket.jp/pc/ticket/index?fc=00471&ac=8001"
+        }
+      ],
+      "guide": "守禮門、歡會門、瑞泉門、奉神門及正殿外觀。成人 ¥1,000。",
+      "locationId": "shurijo",
+      "mapStatus": "verified",
+      "mapNote": "首里城園區共用入口參考：首里杜館；不是正殿、展示室或展望台的室內定位，園內步行依現場動線。",
+      "mapSource": "https://oki-park.jp/shurijo/guide/1316",
+      "navigationName": "首里城公園／首里杜館"
+    },
+    {
+      "id": "m-1210-k",
+      "date": "2026-12-10",
+      "start": "11:30",
+      "duration": 45,
+      "category": "sight",
+      "title": "首里城正殿內部（指定時段）",
+      "address": "沖繩縣那霸市首里金城町 1-2",
+      "cost": null,
+      "note": "11:30（日本時間）為固定參觀時段，依票券指定時間入場；門票費用已列在首里城公園，這一項不重複計費。",
+      "locked": true,
+      "lat": 26.2180634,
+      "lng": 127.7160656,
+      "mapQuery": "首里城公園 那覇市首里金城町1-2 沖縄県 日本",
+      "links": [
+        {
+          "label": "購票・預約規則",
+          "url": "https://oki-park.jp/shurijo/ticket_guide/11416"
+        },
+        {
+          "label": "Webket 官方購票",
+          "url": "https://webket.jp/pc/ticket/index?fc=00471&ac=8001"
+        }
+      ],
+      "guide": "請備妥票券 QR Code 與鞋袋，依園方指示入場。",
+      "locationId": "shurijo",
+      "mapStatus": "verified",
+      "mapNote": "首里城園區共用入口參考：首里杜館；不是正殿、展示室或展望台的室內定位，園內步行依現場動線。",
+      "mapSource": "https://oki-park.jp/shurijo/guide/1316",
+      "navigationName": "首里城公園／首里杜館"
+    },
+    {
+      "id": "m-1210-l",
+      "date": "2026-12-10",
+      "start": "12:15",
+      "duration": 30,
+      "category": "sight",
+      "title": "復興展示、展望台、紀念品擇要",
+      "address": "沖繩縣那霸市首里金城町 1-2",
+      "cost": null,
+      "note": "",
+      "locked": false,
+      "lat": 26.2180634,
+      "lng": 127.7160656,
+      "mapQuery": "首里城公園 那覇市首里金城町1-2 沖縄県 日本",
+      "links": [
+        {
+          "label": "首里城園區資訊",
+          "url": "https://oki-park.jp/shurijo/"
+        }
+      ],
+      "guide": "重建展示、展望台、紀念品；時間允許才選逛周邊，不影響回船。",
+      "locationId": "shurijo",
+      "mapStatus": "verified",
+      "mapNote": "首里城園區共用入口參考：首里杜館；不是正殿、展示室或展望台的室內定位，園內步行依現場動線。",
+      "mapSource": "https://oki-park.jp/shurijo/guide/1316",
+      "navigationName": "首里城公園／首里杜館"
+    },
+    {
+      "id": "m-1210-d",
+      "date": "2026-12-10",
+      "start": "13:15",
+      "duration": 45,
+      "category": "food",
+      "title": "浦添西海岸購物城（PARCO CITY）海景午餐",
+      "address": "沖繩縣浦添市西洲 3-1-1（PARCO CITY）",
+      "cost": {
+        "amount": 1500,
+        "currency": "JPY",
+        "per": "person",
+        "status": "estimate"
+      },
+      "note": "12:45 從首里城出發。使用商場官網標點；店家位置另看樓層地圖。",
+      "locked": false,
+      "lat": 26.264167,
+      "lng": 127.700109,
+      "mapQuery": "サンエー浦添西海岸 PARCO CITY 浦添市西洲3-1-1 沖縄県 日本",
+      "links": [
+        {
+          "label": "PARCO CITY 官網",
+          "url": "https://www.parcocity.jp/"
+        },
+        {
+          "label": "樓層地圖",
+          "url": "https://www.parcocity.jp/floorguide/"
+        }
+      ],
+      "guide": "2F 海景美食廣場：歐姆蛋塔可飯、A&W、牛排等。",
+      "locationId": "parco-city",
+      "mapStatus": "verified",
+      "mapNote": "PARCO CITY 官網交通頁的商場標點；餐飲、活動與店家共用商場點，樓層另看官方地圖。",
+      "mapSource": "https://www.parcocity.jp/access/",
+      "navigationName": "サンエー浦添西海岸 PARCO CITY"
+    },
+    {
+      "id": "m-1210-m",
+      "date": "2026-12-10",
+      "start": "14:00",
+      "duration": 20,
+      "category": "sight",
+      "title": "春池玻璃聖誕樹",
+      "address": "PARCO CITY",
+      "cost": null,
+      "note": "",
+      "locked": false,
+      "lat": 26.264167,
+      "lng": 127.700109,
+      "mapQuery": "サンエー浦添西海岸 PARCO CITY 浦添市西洲3-1-1 沖縄県 日本",
+      "links": [
+        {
+          "label": "PARCO CITY 官方活動",
+          "url": "https://www.parcocity.jp/event/detail/?cd=001490"
+        }
+      ],
+      "guide": "春池玻璃聯名聖誕活動 11/14–12/27；市集12/18才開始。",
+      "locationId": "parco-city",
+      "mapStatus": "verified",
+      "mapNote": "PARCO CITY 官網交通頁的商場標點；餐飲、活動與店家共用商場點，樓層另看官方地圖。",
+      "mapSource": "https://www.parcocity.jp/access/",
+      "navigationName": "サンエー浦添西海岸 PARCO CITY"
+    },
+    {
+      "id": "m-1210-n",
+      "date": "2026-12-10",
+      "start": "14:20",
+      "duration": 40,
+      "category": "shop",
+      "title": "吉伊卡哇、泡泡瑪特（POP MART）選逛",
+      "address": "PARCO CITY",
+      "cost": null,
+      "note": "",
+      "locked": false,
+      "lat": 26.264167,
+      "lng": 127.700109,
+      "mapQuery": "サンエー浦添西海岸 PARCO CITY 浦添市西洲3-1-1 沖縄県 日本",
+      "links": [
+        {
+          "label": "3F 樓層地圖",
+          "url": "https://www.parcocity.jp/floorguide/map/?f=3f"
+        },
+        {
+          "label": "沖繩伴手禮特輯",
+          "url": "https://www.parcocity.jp/okinawasouvenir/"
+        }
+      ],
+      "guide": "吉伊卡哇風獅爺、POP MART，其他角色商品依時間選逛。",
+      "locationId": "parco-city",
+      "mapStatus": "verified",
+      "mapNote": "PARCO CITY 官網交通頁的商場標點；餐飲、活動與店家共用商場點，樓層另看官方地圖。",
+      "mapSource": "https://www.parcocity.jp/access/",
+      "navigationName": "サンエー浦添西海岸 PARCO CITY"
+    },
+    {
+      "id": "m-1210-e",
+      "date": "2026-12-10",
+      "start": "15:00",
+      "duration": 30,
+      "category": "food",
+      "title": "選逛或甜點",
+      "address": "PARCO CITY",
+      "cost": {
+        "amount": 400,
+        "currency": "JPY",
+        "per": "person",
+        "status": "estimate"
+      },
+      "note": "",
+      "locked": false,
+      "lat": 26.264167,
+      "lng": 127.700109,
+      "mapQuery": "サンエー浦添西海岸 PARCO CITY 浦添市西洲3-1-1 沖縄県 日本",
+      "links": [
+        {
+          "label": "商場樓層地圖",
+          "url": "https://www.parcocity.jp/floorguide/"
+        }
+      ],
+      "guide": "雨傘店（Wpc.）、生活雜貨（Francfranc）、首里石鹼、藍封冰淇淋（Blue Seal）等依喜好選逛。",
+      "locationId": "parco-city",
+      "mapStatus": "verified",
+      "mapNote": "PARCO CITY 官網交通頁的商場標點；餐飲、活動與店家共用商場點，樓層另看官方地圖。",
+      "mapSource": "https://www.parcocity.jp/access/",
+      "navigationName": "サンエー浦添西海岸 PARCO CITY"
+    },
+    {
+      "id": "m-1210-o",
+      "date": "2026-12-10",
+      "start": "15:30",
+      "duration": 30,
+      "category": "shop",
+      "title": "結帳・購買退稅登錄",
+      "address": "PARCO CITY",
+      "cost": {
+        "amount": null,
+        "currency": "JPY",
+        "per": "group",
+        "status": "pending"
+      },
+      "note": "免稅品分開結帳；保留護照與收據。16:00 叫車。",
+      "locked": false,
+      "lat": 26.264167,
+      "lng": 127.700109,
+      "mapQuery": "サンエー浦添西海岸 PARCO CITY 浦添市西洲3-1-1 沖縄県 日本",
+      "links": [
+        {
+          "label": "商場免稅資訊",
+          "url": "https://www.parcocity.jp/tw-okinawa/taxfree/"
+        },
+        {
+          "label": "日本免稅新制 FAQ",
+          "url": "https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00023.html"
+        }
+      ],
+      "locationId": "parco-city",
+      "mapStatus": "verified",
+      "mapNote": "PARCO CITY 官網交通頁的商場標點；餐飲、活動與店家共用商場點，樓層另看官方地圖。",
+      "mapSource": "https://www.parcocity.jp/access/",
+      "navigationName": "サンエー浦添西海岸 PARCO CITY"
+    },
+    {
+      "id": "m-1210-g",
+      "date": "2026-12-10",
+      "start": "16:30",
+      "duration": 30,
+      "category": "transport",
+      "title": "回港・安檢上船（目標 16:30–17:00 回船）",
+      "address": "那霸港新港ふ頭",
+      "cost": null,
+      "note": "16:00 叫車；寄港日計程車與回船車流會塞，這是目標不是船方截止。All aboard 18:00（推估）。",
+      "locked": true,
+      "lat": 26.2415,
+      "lng": 127.6775,
+      "mapQuery": "那覇港 新港ふ頭 那覇市 沖縄県 日本",
+      "links": [],
+      "locationId": "naha-port",
+      "mapStatus": "reference",
+      "mapNote": "那霸新港港區參考點；非本航次已確認泊位或計程車上車點，依船方公告重設導航。",
+      "navigationName": "那覇港 新港ふ頭"
+    },
+    {
+      "id": "m-1210-h",
+      "date": "2026-12-10",
+      "start": "19:00",
+      "duration": 30,
+      "category": "sight",
+      "title": "甲板看那霸離港",
+      "address": "露天甲板",
+      "onboard": true,
+      "cost": null,
+      "note": "",
+      "locked": false
+    },
+    {
+      "id": "m-1210-i",
+      "date": "2026-12-10",
+      "start": "19:45",
+      "duration": 75,
+      "category": "food",
+      "title": "主餐廳晚餐",
+      "address": "主餐廳",
+      "onboard": true,
+      "cost": {
+        "amount": 0,
+        "currency": "TWD",
+        "per": "group",
+        "status": "confirmed"
+      },
+      "note": "晚餐可爭取適用的特色餐廳（會員福利待核，不保證兌換）",
+      "locked": false
+    },
+    {
+      "id": "m-1210-j",
+      "date": "2026-12-10",
+      "start": "21:15",
+      "duration": 60,
+      "category": "sight",
+      "title": "會員派對",
+      "address": "船上酒吧",
+      "onboard": true,
+      "cost": null,
+      "note": "會員權益：時間地點以邀請函為準",
+      "locked": false
+    },
+    {
+      "id": "m-1211-a",
+      "date": "2026-12-11",
+      "start": "07:00",
+      "duration": 60,
+      "category": "food",
+      "title": "船上早餐",
+      "address": "市集自助餐廳",
+      "onboard": true,
+      "cost": {
+        "amount": 0,
+        "currency": "TWD",
+        "per": "group",
+        "status": "confirmed"
+      },
+      "note": "",
+      "locked": false
+    },
+    {
+      "id": "m-1211-c",
+      "date": "2026-12-11",
+      "start": "10:00",
+      "duration": 5,
+      "category": "transport",
+      "title": "石垣下船・上計程車",
+      "address": "石垣港新港地區 クルーズ岸壁（-10.5 m）",
+      "lat": 24.324,
+      "lng": 124.147,
+      "cost": null,
+      "note": "【已查證】09:00 抵港，10:00 下船；石垣只有新港地區一座外航郵輪岸壁，離市區遠，靠岸日計程車不保證有，事先預約。共乘計程車、不包車。",
+      "locked": true,
+      "mapQuery": "石垣港 新港地区 クルーズ岸壁 石垣市 沖縄県 日本",
+      "links": [],
+      "locationId": "ishigaki-port",
+      "mapStatus": "reference",
+      "mapNote": "石垣新港港區參考點；實際泊位、出口及上車點以船方公告為準。",
+      "navigationName": "石垣港 新港地区 クルーズ岸壁"
+    },
+    {
+      "id": "m-1211-d",
+      "date": "2026-12-11",
+      "start": "10:20",
+      "duration": 70,
+      "category": "sight",
+      "title": "石垣島鐘乳洞",
+      "address": "沖縄県石垣市石垣1666番地",
+      "cost": {
+        "amount": 1200,
+        "currency": "JPY",
+        "per": "person",
+        "status": "confirmed"
+      },
+      "note": "【官方】9–18:30，最晚入洞18:00，成人 ¥1,200；曾去過但影片遺失，這次確定參觀。現場照園方規定，禁止拍攝處不拍。已改用官網景點標點。",
+      "locked": false,
+      "mapQuery": "石垣島鍾乳洞 石垣市石垣1666 沖縄県 日本",
+      "links": [
+        {
+          "label": "中文官網・票價",
+          "url": "https://www.ishigaki-cave.com/tw/"
+        }
+      ],
+      "guide": "09:00–18:30，成人 ¥1,200。看龍貓鍾乳石、長壽之湖及七彩照明。",
+      "lat": 24.3617425,
+      "lng": 124.1544657,
+      "locationId": "ishigaki-cave",
+      "mapStatus": "verified",
+      "mapNote": "鐘乳洞官網內嵌 Google 地圖的景點標記；入口以官方地址導航及現場指示為準。",
+      "mapSource": "https://www.ishigaki-cave.com/tw/",
+      "navigationName": "石垣島鍾乳洞"
+    },
+    {
+      "id": "m-1211-e",
+      "date": "2026-12-11",
+      "start": "11:45",
+      "duration": 60,
+      "category": "food",
+      "title": "市區午餐：八重山麵或石垣牛（店家未定）",
+      "address": "石垣市區（店家未定）",
+      "cost": {
+        "amount": 2000,
+        "currency": "JPY",
+        "per": "person",
+        "status": "estimate"
+      },
+      "note": "【估算】出發前挑好店並確認 12 月營業。想吃船上牛排的做法見備案，兩餐不同時排。",
+      "locked": false,
+      "mapQuery": "石垣市公設市場 石垣市大川208 沖縄県 日本",
+      "links": [
+        {
+          "label": "公設市場餐飲與店鋪",
+          "url": "https://ishigaki-kousetsu-ichiba.com/"
+        }
+      ],
+      "guide": "市區午餐店家未定。八重山麵或石垣牛；若預約牛排會員午餐，改提早回船，不重複兩餐。",
+      "locationId": "ishigaki-lunch-pending",
+      "mapStatus": "address",
+      "mapNote": "餐廳未定，沒有餐廳精確標點；地址導航暫到公設市場周邊，與市場間的移動時間待選店後確認。",
+      "mapSource": "https://ishigaki-kousetsu-ichiba.com/access",
+      "navigationName": "石垣市公設市場 周辺（昼食店未定）"
+    },
+    {
+      "id": "m-1211-f",
+      "date": "2026-12-11",
+      "start": "12:45",
+      "duration": 45,
+      "category": "shop",
+      "title": "公設市場・尤格蓮娜商店街（Euglena Mall）選逛",
+      "address": "沖縄県石垣市大川208",
+      "cost": {
+        "amount": null,
+        "currency": "JPY",
+        "per": "group",
+        "status": "pending"
+      },
+      "note": "【官方交通頁】市場 9:00–20:00，第2、4個週日休；各店營業時間可能不同，以店家公告為準。",
+      "locked": false,
+      "lat": 24.339768,
+      "lng": 124.158004,
+      "mapQuery": "石垣市公設市場 石垣市大川208 沖縄県 日本",
+      "links": [
+        {
+          "label": "市場官方網站・樓層地圖",
+          "url": "https://ishigaki-kousetsu-ichiba.com/"
+        }
+      ],
+      "guide": "1F 鮮食與小吃、2F 伴手禮、3F 市場食堂；商店街在市場周邊。",
+      "locationId": "ishigaki-market",
+      "mapStatus": "verified",
+      "mapNote": "公設市場官網步行路線的目的地座標；尤格蓮娜商店街與結帳活動共用市場標點。",
+      "mapSource": "https://ishigaki-kousetsu-ichiba.com/access",
+      "navigationName": "石垣市公設市場／ユーグレナモール"
+    },
+    {
+      "id": "m-1211-q",
+      "date": "2026-12-11",
+      "start": "13:30",
+      "duration": 15,
+      "category": "shop",
+      "title": "結帳・購買退稅登錄・叫車",
+      "address": "石垣市區",
+      "cost": null,
+      "note": "若退稅要求更早，先刪市區選逛。",
+      "locked": false,
+      "lat": 24.339768,
+      "lng": 124.158004,
+      "mapQuery": "石垣市公設市場 石垣市大川208 沖縄県 日本",
+      "links": [
+        {
+          "label": "日本免稅新制 FAQ",
+          "url": "https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00023.html"
+        }
+      ],
+      "locationId": "ishigaki-market",
+      "mapStatus": "verified",
+      "mapNote": "公設市場官網步行路線的目的地座標；尤格蓮娜商店街與結帳活動共用市場標點。",
+      "mapSource": "https://ishigaki-kousetsu-ichiba.com/access",
+      "navigationName": "石垣市公設市場／ユーグレナモール"
+    },
+    {
+      "id": "m-1211-g",
+      "date": "2026-12-11",
+      "start": "14:00",
+      "duration": 30,
+      "category": "transport",
+      "title": "回港・離境海關確認・上船（目標 14:00–14:30 回船）",
+      "address": "石垣港新港地區",
+      "cost": null,
+      "note": "這是最後一個日本港；依船方指定時段與地點完成海關退稅確認，留足緩衝。回港不等於退稅已辦或已回船。日落 17:56；All aboard 18:00（推估）。",
+      "locked": true,
+      "lat": 24.324,
+      "lng": 124.147,
+      "mapQuery": "石垣港 新港地区 クルーズ岸壁 石垣市 沖縄県 日本",
+      "links": [
+        {
+          "label": "日本免稅新制 FAQ",
+          "url": "https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00023.html"
+        }
+      ],
+      "guide": "依船方指定地點與時間辦理最後日本港海關確認，保留護照、收據、商品。",
+      "locationId": "ishigaki-port",
+      "mapStatus": "reference",
+      "mapNote": "石垣新港港區參考點；實際泊位、出口及上車點以船方公告為準。",
+      "navigationName": "石垣港 新港地区 クルーズ岸壁"
+    },
+    {
+      "id": "m-1211-i",
+      "date": "2026-12-11",
+      "start": "15:30",
+      "duration": 30,
+      "category": "sight",
+      "title": "賽車模擬器（F1）・船上設施",
+      "address": "遊樂區",
+      "cost": {
+        "amount": 0,
+        "currency": "USD",
+        "per": "group",
+        "status": "pending"
+      },
+      "note": "會員權益：1 次；依預約與開放時段",
+      "locked": false,
+      "onboard": true
+    },
+    {
+      "id": "m-1211-h",
+      "date": "2026-12-11",
+      "start": "19:00",
+      "duration": 30,
+      "category": "sight",
+      "title": "甲板看石垣離港",
+      "address": "露天甲板",
+      "onboard": true,
+      "cost": null,
+      "note": "",
+      "locked": false
+    },
+    {
+      "id": "m-1211-j",
+      "date": "2026-12-11",
+      "start": "19:30",
+      "duration": 75,
+      "category": "food",
+      "title": "主餐廳晚餐（最後一晚）",
+      "address": "主餐廳",
+      "onboard": true,
+      "cost": {
+        "amount": 0,
+        "currency": "TWD",
+        "per": "group",
+        "status": "confirmed"
+      },
+      "note": "領會員照片、挑照片",
+      "locked": false
+    },
+    {
+      "id": "m-1211-s",
+      "date": "2026-12-11",
+      "start": "21:00",
+      "duration": 60,
+      "category": "sight",
+      "title": "劇院表演",
+      "address": "劇院",
+      "cost": {
+        "amount": 0,
+        "currency": "TWD",
+        "per": "group",
+        "status": "confirmed"
+      },
+      "note": "",
+      "locked": false,
+      "onboard": true
+    },
+    {
+      "id": "m-1211-k",
+      "date": "2026-12-11",
+      "start": "22:15",
+      "duration": 45,
+      "category": "stay",
+      "title": "整理行李",
+      "address": "艙房",
+      "onboard": true,
+      "cost": null,
+      "note": "大件行李是否前一晚放門外，依船方通知",
+      "locked": false
+    },
+    {
+      "id": "m-1212-a",
+      "date": "2026-12-12",
+      "start": "06:30",
+      "duration": 60,
+      "category": "food",
+      "title": "船上最後早餐",
+      "address": "市集自助餐廳",
+      "onboard": true,
+      "cost": {
+        "amount": 0,
+        "currency": "TWD",
+        "per": "group",
+        "status": "confirmed"
+      },
+      "note": "",
+      "locked": false
+    },
+    {
+      "id": "m-1212-b",
+      "date": "2026-12-12",
+      "start": "07:40",
+      "duration": 30,
+      "category": "stay",
+      "title": "艙房巡檢",
+      "address": "艙房",
+      "onboard": true,
+      "cost": null,
+      "note": "床下、抽屜、保險箱、插座；護照、房卡",
+      "locked": false
+    },
+    {
+      "id": "m-1212-c",
+      "date": "2026-12-12",
+      "start": "08:30",
+      "duration": 90,
+      "category": "transport",
+      "title": "抵達基隆・依通知分批下船",
+      "address": "基隆港西岸旅客中心",
+      "lat": 25.1318,
+      "lng": 121.7406,
+      "cost": null,
+      "note": "07:00 抵港；下船順序與時間依船方通知",
+      "locked": true
+    }
+  ],
+  "fixedCosts": [
+    {
+      "id": "f-fare",
+      "name": "船票（兩間艙房）",
+      "category": "stay",
+      "amount": null,
+      "currency": "TWD",
+      "per": "group",
+      "status": "pending",
+      "note": "依訂單填入"
+    },
+    {
+      "id": "f-port",
+      "name": "港務費與稅金",
+      "category": "transport",
+      "amount": null,
+      "currency": "TWD",
+      "per": "person",
+      "status": "pending",
+      "note": "依訂單"
+    },
+    {
+      "id": "f-tips",
+      "name": "船上服務費",
+      "category": "stay",
+      "amount": null,
+      "currency": "USD",
+      "per": "person",
+      "status": "pending",
+      "note": "確認是否已含在船票"
+    },
+    {
+      "id": "f-wifi",
+      "name": "船上網路方案",
+      "category": "sight",
+      "amount": null,
+      "currency": "USD",
+      "per": "group",
+      "status": "pending",
+      "note": ""
+    },
+    {
+      "id": "f-klg",
+      "name": "基隆來回交通",
+      "category": "transport",
+      "amount": 500,
+      "currency": "TWD",
+      "per": "group",
+      "status": "estimate",
+      "note": ""
+    },
+    {
+      "id": "f-taxi-miyako",
+      "name": "宮古島計程車（分段合計，估算）",
+      "category": "transport",
+      "amount": 5500,
+      "currency": "JPY",
+      "per": "vehicle",
+      "status": "estimate",
+      "note": "港口→Twuriba→島之站→MORI→永旺→港口；共乘 1 台、不包車，非報價"
+    },
+    {
+      "id": "f-taxi-ishigaki",
+      "name": "石垣島計程車（分段合計，估算）",
+      "category": "transport",
+      "amount": 6000,
+      "currency": "JPY",
+      "per": "vehicle",
+      "status": "estimate",
+      "note": "港口→鐘乳洞→市區→港口；非報價"
+    },
+    {
+      "id": "f-shore-reserve",
+      "name": "岸上機動緩衝（補足至岸上預留 ¥60,000）",
+      "category": "sight",
+      "amount": 2700,
+      "currency": "JPY",
+      "per": "person",
+      "status": "estimate",
+      "note": "完整岸上預留 ¥60,000＝交通、門票、岸上餐食與緩衝；購物與船上額外支出另計；估算非報價，未扣退稅"
+    }
+  ],
+  "legOverrides": {
+    "m-1210-b>m-1210-c": {
+      "mode": "taxi",
+      "minutes": 30,
+      "cost": {
+        "amount": 3500,
+        "currency": "JPY",
+        "per": "vehicle",
+        "status": "estimate"
+      }
+    },
+    "m-1210-l>m-1210-d": {
+      "mode": "taxi",
+      "minutes": 30,
+      "cost": {
+        "amount": 2500,
+        "currency": "JPY",
+        "per": "vehicle",
+        "status": "estimate"
+      }
+    },
+    "m-1210-o>m-1210-g": {
+      "mode": "taxi",
+      "minutes": 30,
+      "cost": {
+        "amount": 2500,
+        "currency": "JPY",
+        "per": "vehicle",
+        "status": "estimate"
+      }
+    },
+    "m-1211-q>m-1211-g": {
+      "mode": "taxi",
+      "minutes": 15,
+      "cost": null,
+      "estimated": true,
+      "note": "規劃預留，含候車；非即時導航車程。"
+    },
+    "m-1209-b>m-1209-c": {
+      "mode": "taxi",
+      "minutes": 15,
+      "cost": null,
+      "estimated": true,
+      "note": "規劃預留，含候車；非即時導航車程。"
+    },
+    "m-1211-c>m-1211-d": {
+      "mode": "taxi",
+      "minutes": 15,
+      "cost": null,
+      "estimated": true,
+      "note": "規劃預留，含候車；非即時導航車程。"
+    },
+    "m-1211-d>m-1211-e": {
+      "mode": "taxi",
+      "minutes": 15,
+      "cost": null,
+      "estimated": true,
+      "note": "規劃預留；午餐店未定，導航暫到公設市場周邊。"
+    },
+    "m-1209-c>m-1209-d": {
+      "mode": "taxi",
+      "minutes": 10,
+      "cost": null,
+      "estimated": true,
+      "note": "規劃預留，含候車；非即時導航車程。"
+    },
+    "m-1209-d>m-1209-e": {
+      "mode": "taxi",
+      "minutes": 5,
+      "cost": null,
+      "estimated": true,
+      "note": "規劃預留，含候車；非即時導航車程。"
+    },
+    "m-1209-e>m-1209-f": {
+      "mode": "taxi",
+      "minutes": 10,
+      "cost": null,
+      "estimated": true,
+      "note": "規劃預留，含候車；非即時導航車程。"
+    },
+    "m-1209-k>m-1209-g": {
+      "mode": "taxi",
+      "minutes": 15,
+      "cost": null,
+      "estimated": true,
+      "note": "規劃預留，含候車；非即時導航車程。"
+    }
+  },
+  "packingGroups": [
+    {
+      "id": "docs",
+      "name": "證件與票券"
+    },
+    {
+      "id": "clothes",
+      "name": "衣物"
+    },
+    {
+      "id": "care",
+      "name": "盥洗與藥品"
+    },
+    {
+      "id": "tech",
+      "name": "電子用品"
+    },
+    {
+      "id": "ship",
+      "name": "船上必備"
+    },
+    {
+      "id": "shop",
+      "name": "購物與退稅"
+    }
+  ],
+  "packing": [
+    {
+      "id": "p1",
+      "group": "docs",
+      "name": "護照（效期 6 個月以上）",
+      "qty": 4,
+      "note": "",
+      "done": false
+    },
+    {
+      "id": "p2",
+      "group": "docs",
+      "name": "電子船票・行李條",
+      "qty": 4,
+      "note": "加到 Apple 錢包；截圖存離線",
+      "done": false
+    },
+    {
+      "id": "p3",
+      "group": "docs",
+      "name": "MSC 會員帳號",
+      "qty": 2,
+      "note": "",
+      "done": false
+    },
+    {
+      "id": "p4",
+      "group": "docs",
+      "name": "信用卡＋日圓現金",
+      "qty": 1,
+      "note": "",
+      "done": false
+    },
+    {
+      "id": "p5",
+      "group": "clothes",
+      "name": "每日衣物",
+      "qty": 5,
+      "note": "",
+      "done": false
+    },
+    {
+      "id": "p6",
+      "group": "clothes",
+      "name": "防風外套",
+      "qty": 4,
+      "note": "12 月沖繩約 18–22°C，甲板風大",
+      "done": false
+    },
+    {
+      "id": "p7",
+      "group": "clothes",
+      "name": "正式晚宴服",
+      "qty": 1,
+      "note": "看 The Daily 主題",
+      "done": false
+    },
+    {
+      "id": "p8",
+      "group": "care",
+      "name": "暈船藥",
+      "qty": 1,
+      "note": "",
+      "done": false
+    },
+    {
+      "id": "p9",
+      "group": "care",
+      "name": "防曬乳",
+      "qty": 1,
+      "note": "",
+      "done": false
+    },
+    {
+      "id": "p10",
+      "group": "tech",
+      "name": "無突波排插（非延長線）",
+      "qty": 2,
+      "note": "每房一個",
+      "done": false
+    },
+    {
+      "id": "p11",
+      "group": "tech",
+      "name": "行動電源",
+      "qty": 2,
+      "note": "隨身不托運",
+      "done": false
+    },
+    {
+      "id": "p12",
+      "group": "tech",
+      "name": "MSC for Me App 預先下載登入",
+      "qty": 1,
+      "note": "",
+      "done": false
+    },
+    {
+      "id": "p13",
+      "group": "ship",
+      "name": "磁鐵掛勾",
+      "qty": 4,
+      "note": "艙壁是鐵",
+      "done": false
+    },
+    {
+      "id": "p14",
+      "group": "ship",
+      "name": "房卡套＋掛繩",
+      "qty": 4,
+      "note": "",
+      "done": false
+    },
+    {
+      "id": "p15",
+      "group": "shop",
+      "name": "摺疊購物袋",
+      "qty": 2,
+      "note": "",
+      "done": false
+    },
+    {
+      "id": "p16",
+      "group": "shop",
+      "name": "免稅單收納夾",
+      "qty": 1,
+      "note": "最後日本港查驗用",
+      "done": false
+    }
+  ],
+  "revision": "2026-11-28-v6-leisure-r5-ticket-time",
+  "emergency": {
+    "tips": [
+      {
+        "title": "時差",
+        "text": "日本比台灣快 1 小時。12/09–12/11 靠港用日本時間；船上時間以 The Daily 公告為準，回船前再對一次。"
+      },
+      {
+        "title": "喝水",
+        "text": "日本（含沖繩）的自來水一般可以直接喝。船上艙房的水能不能生飲，以船上公告為準（待確認），不確定就喝瓶裝水。"
+      },
+      {
+        "title": "插座",
+        "text": "日本 100V、雙平腳插頭，跟台灣一樣，手機充電器多半直接能用。"
+      },
+      {
+        "title": "順序",
+        "text": "有人受傷或有危險：先打 119／110。護照、證件出事：打駐那霸辦事處。都打不通：外交部全球免付費專線。"
+      }
+    ],
+    "updated": "2026-11-25",
+    "contacts": [
+      {
+        "id": "jp-119",
+        "label": "救護車・消防（日本）",
+        "phone": "119",
+        "note": "日本境內免費；說「Kyūkyū（救急）」＝要救護車",
+        "status": "confirmed"
+      },
+      {
+        "id": "jp-110",
+        "label": "報警（日本）",
+        "phone": "110",
+        "note": "日本境內免費",
+        "status": "confirmed"
+      },
+      {
+        "id": "naha-office",
+        "label": "駐那霸辦事處（台北駐日經濟文化代表處那霸分處）",
+        "phone": "098-862-7008",
+        "intl": "+81-98-862-7008",
+        "note": "上班時間；地址：那霸市久茂地 3-15-9 アルテビル那覇 6 樓",
+        "status": "confirmed",
+        "source": "外交部領事事務局"
+      },
+      {
+        "id": "naha-emergency",
+        "label": "駐那霸辦事處 急難專線",
+        "phone": "080-8056-0122",
+        "intl": "+81-80-8056-0122",
+        "note": "護照遺失、受傷住院、被捕這類重大急難才打",
+        "status": "confirmed",
+        "source": "外交部領事事務局"
+      },
+      {
+        "id": "mofa-global",
+        "label": "外交部急難救助全球免付費",
+        "phone": "001-010-800-0885-0885",
+        "note": "在日本撥 001 或 0033，再撥 010-800-0885-0885",
+        "status": "confirmed",
+        "source": "外交部領事事務局"
+      },
+      {
+        "id": "ship-medical",
+        "label": "船上醫務室／服務台",
+        "phone": "",
+        "note": "上船後看艙房電話旁的分機表或 The Daily，再填進來",
+        "status": "pending"
+      },
+      {
+        "id": "insurance",
+        "label": "旅平險 24 小時海外急難專線",
+        "phone": "",
+        "note": "看保單或保險公司 App，再填進來",
+        "status": "pending"
+      }
+    ]
+  },
+  "publicPartyVersion": 1
+}
